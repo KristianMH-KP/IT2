@@ -18,6 +18,15 @@ class Barnebillett(Billett):
   def beregnPris(self):
       rabattpris = self.pris * self.rabatt
       return rabattpris + (rabattpris * self.mva)
+
+class UkeBillett(Billett):
+    def __init__(self):
+        super().__init__()
+        self.rabatt = 0.2
+        self.antallEnkeltbilletter = 7
+
+    def beregnPris(self):
+        return super().beregnPris() * self.antallEnkeltbilletter * (1 - self.rabatt)
   
 class Verneplikt(Billett):
     """ En klasse for å kunne beregne rabatten til vernepliktige """
@@ -41,6 +50,10 @@ class Verneplikt(Billett):
 
 vanlig = Billett()
 vernepliktig = Verneplikt()
+barnebillet = Barnebillett()
+ukebillett = UkeBillett()
 
 print("Vanlig billett:", round(vanlig.beregnPris(), 2))
 print("Vernepliktig billett:", round(vernepliktig.beregnPris(), 2))
+print("Barnebilletet koster", round(barnebillet.beregnPris(),2))
+print("Ukebilletten koster:", round(ukebillett.beregnPris(), 2))
