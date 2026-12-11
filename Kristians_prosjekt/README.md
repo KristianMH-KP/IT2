@@ -1,0 +1,1 @@
+Målet er å lage et quizspill der spilleren "reiser" rundt i Verdenen og svarer på spørsmål om land: hovedsteder, flagg, befolkning, hvilket land som er størst og lignene.
